@@ -1,0 +1,23 @@
+:root:not([data-scheme="dark"]) {
+    --body-background: #eefffe;
+    --accent-color: #5d345e;
+    --accent-color-darker: #432c50;
+    --card-background: #f8feff;
+}
+
+.article-page .main-article .article-header .article-image img {
+    object-fit: contain;
+}
+
+.widget--toc {
+    box-shadow: var(--shadow-l2);
+}
+
+.widget--toc .toc-nav {
+    max-height: 60vh;
+
+    li {
+        margin: 12px 0 12px 20px;
+        padding: 5px;
+    }
+}

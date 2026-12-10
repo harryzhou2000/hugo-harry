@@ -1,0 +1,19 @@
+{{- /* Keep externally hosted figures at their source URLs. Hugo still processes local images. */ -}}
+{{- $image := dict -}}
+{{- with .Image -}}
+    {{- $image = dict "Resource" nil "Permalink" . "Width" nil "Height" nil -}}
+    {{- $url := urls.Parse . -}}
+    {{- if not (in (slice "https" "http") $url.Scheme) -}}
+        {{- with $.Resources.Get (printf "%s" (. | safeURL)) -}}
+            {{- $resource := . -}}
+            {{- if and $.Context.Site.Params.imageProcessing.autoOrient (reflect.IsImageResourceProcessable $resource) -}}
+                {{- $resource = $resource | images.Filter images.AutoOrient -}}
+            {{- end -}}
+            {{- $image = merge $image (dict "Resource" $resource "Permalink" $resource.RelPermalink) -}}
+            {{- if reflect.IsImageResourceWithMeta $resource -}}
+                {{- $image = merge $image (dict "Width" $resource.Width "Height" $resource.Height) -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- return $image -}}

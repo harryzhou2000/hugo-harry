@@ -1,0 +1,12 @@
+{{- $source := .Page.Resources.GetMatch "gpu-planner.html.txt" -}}
+{{- if not $source -}}
+    {{- errorf "missing gpu-planner.html.txt in %s" .Page.Path -}}
+{{- end -}}
+{{- $path := path.Join "embeds" .Page.Slug "gpu-planner.html" -}}
+{{- $planner := resources.FromString $path $source.Content -}}
+<p><a href="{{ $planner.RelPermalink }}" target="_blank" rel="noopener">在新标签页打开选型器</a></p>
+<iframe
+    src="{{ $planner.RelPermalink }}?embed=1"
+    title="GPU 选型器和市场估价"
+    style="display:block;width:100%;height:clamp(540px,82vh,900px);border:1px solid var(--table-border-color);border-radius:12px"
+></iframe>
